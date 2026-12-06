@@ -1,3 +1,6 @@
 .xm
 *.pxm
 node_modules
+# convention original photos (only shrunk versions in src/ac/img get published)
+ac-photos/*
+!ac-photos/dolls.json

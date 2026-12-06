@@ -1,0 +1,11 @@
+{
+  "name": "dodadolls",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ac": "node scripts/build-ac.ts"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}
