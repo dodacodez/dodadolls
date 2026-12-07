@@ -10,6 +10,10 @@ type Doll = {
   description?: string;
   price?: string;
   reserved?: boolean;
+  // show the whole photo instead of cropping it to the 3:4 box
+  full?: boolean;
+  // private note, never shown on the page
+  todo?: string;
 };
 
 const root = join(import.meta.dirname, "..");
@@ -38,6 +42,7 @@ for (const d of listed) {
 }
 for (const d of listed) {
   if (!photos.includes(d.file)) console.warn(`WARN: dolls.json lists "${d.file}" but no such photo`);
+  if (d.todo) console.warn(`TODO: ${d.file} - ${d.todo}`);
 }
 const dolls: Doll[] = [
   ...listed.filter((d) => photos.includes(d.file)),
@@ -85,7 +90,7 @@ const cards = dolls
             d.price ? `<span class="AC-price">${esc(d.price)}</span>` : ""
           }</figcaption>`
         : "";
-    return `<figure class="AC-card">
+    return `<figure class="AC-card${d.full ? " AC-card--full" : ""}" data-file="${esc(d.file)}">
   <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy">${
     d.reserved ? `<span class="AC-badge">reserviert</span>` : ""
   }</button>
@@ -118,8 +123,9 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -we
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
 .AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
-.AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 4/5; }
+.AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.AC-card--full .AC-img img { object-fit: contain; }
 .AC-badge { position: absolute; bottom: 10px; right: 10px; background: hotpink; color: #fff; font-size: .95rem; font-weight: bold;
   text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }

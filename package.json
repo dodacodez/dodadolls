@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "ac": "node scripts/build-ac.ts"
+    "ac": "node scripts/build-ac.ts",
+    "ac:arrange": "node scripts/arrange-ac.ts"
   },
   "devDependencies": {
     "sharp": "0.35.5"

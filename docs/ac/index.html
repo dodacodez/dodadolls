@@ -22,8 +22,9 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -we
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
 .AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
-.AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 4/5; }
+.AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.AC-card--full .AC-img img { object-fit: contain; }
 .AC-badge { position: absolute; bottom: 10px; right: 10px; background: hotpink; color: #fff; font-size: .95rem; font-weight: bold;
   text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }
@@ -45,7 +46,154 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <p>Diese Puppen habe ich bei der Convention mit - komm vorbei und sag Hallo!</p>
 </header>
 <section class="AC-grid">
-
+<figure class="AC-card" data-file="allstars_1989_hybrid.webp">
+  <button class="AC-img" data-full="img/allstars_1989_hybrid-full.webp"><img src="img/allstars_1989_hybrid-thumb.webp" alt="Hybrid: Barbie All Stars Kopf (1989) auf Playline-Körper" loading="lazy"></button>
+  <figcaption><p>Hybrid: Barbie All Stars Kopf (1989) auf Playline-Körper</p><span class="AC-price">15 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="mermaid_create_ooak.jpg">
+  <button class="AC-img" data-full="img/mermaid_create_ooak-full.webp"><img src="img/mermaid_create_ooak-thumb.webp" alt="OOAK: Barbie Create Pazette Kopf auf Meerjungfrau-Körper (2026)" loading="lazy"></button>
+  <figcaption><p>OOAK: Barbie Create Pazette Kopf auf Meerjungfrau-Körper (2026)</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="xmas_mackie_redressed.jpg">
+  <button class="AC-img" data-full="img/xmas_mackie_redressed-full.webp"><img src="img/xmas_mackie_redressed-thumb.webp" alt="Holiday Surprise Barbie 2000, Mackie-Gesicht, neu eingekleidet" loading="lazy"></button>
+  <figcaption><p>Holiday Surprise Barbie 2000, Mackie-Gesicht, neu eingekleidet</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="angel_ooak.jpg">
+  <button class="AC-img" data-full="img/angel_ooak-full.webp"><img src="img/angel_ooak-thumb.webp" alt="OOAK Barbie Engel" loading="lazy"></button>
+  <figcaption><p>OOAK Barbie Engel</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="kissing_steffie.jpg">
+  <button class="AC-img" data-full="img/kissing_steffie-full.webp"><img src="img/kissing_steffie-thumb.webp" alt="Kissing Barbie, Steffie-Gesicht" loading="lazy"></button>
+  <figcaption><p>Kissing Barbie, Steffie-Gesicht</p><span class="AC-price">30 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="australian.jpg">
+  <button class="AC-img" data-full="img/australian-full.webp"><img src="img/australian-thumb.webp" alt="Dolls of the World Australia, Passport-Serie 2011" loading="lazy"></button>
+  <figcaption><p>Dolls of the World Australia, Passport-Serie 2011</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="barbie_80s_beach.jpg">
+  <button class="AC-img" data-full="img/barbie_80s_beach-full.webp"><img src="img/barbie_80s_beach-thumb.webp" alt="Strand-Barbie, 80er Jahre" loading="lazy"></button>
+  <figcaption><p>Strand-Barbie, 80er Jahre</p><span class="AC-price">20 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="cityshine_redhead.jpg">
+  <button class="AC-img" data-full="img/cityshine_redhead-full.webp"><img src="img/cityshine_redhead-thumb.webp" alt="Barbie City Shine, rothaarig" loading="lazy"></button>
+  <figcaption><p>Barbie City Shine, rothaarig</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="clone_AA_80s.jpg">
+  <button class="AC-img" data-full="img/clone_aa_80s-full.webp"><img src="img/clone_aa_80s-thumb.webp" alt="Clone-Puppe AA, 80er Jahre" loading="lazy"></button>
+  <figcaption><p>Clone-Puppe AA, 80er Jahre</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="allan_repro_silkstone.webp">
+  <button class="AC-img" data-full="img/allan_repro_silkstone-full.webp"><img src="img/allan_repro_silkstone-thumb.webp" alt="Allan Reproduktion, Silkstone" loading="lazy"></button>
+  <figcaption><p>Allan Reproduktion, Silkstone</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="music_festival_boho.jpg">
+  <button class="AC-img" data-full="img/music_festival_boho-full.webp"><img src="img/music_festival_boho-thumb.webp" alt="Barbie Music Festival, Boho-Look" loading="lazy"></button>
+  <figcaption><p>Barbie Music Festival, Boho-Look</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="dempsey_ken.jpg">
+  <button class="AC-img" data-full="img/dempsey_ken-full.webp"><img src="img/dempsey_ken-thumb.webp" alt="Enchanted Robert, 2007 (Patrick Dempsey Gesicht)" loading="lazy"></button>
+  <figcaption><p>Enchanted Robert, 2007 (Patrick Dempsey Gesicht)</p><span class="AC-price">20 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="cityshine_copper_AA_orig.jpg">
+  <button class="AC-img" data-full="img/cityshine_copper_aa_orig-full.webp"><img src="img/cityshine_copper_aa_orig-thumb.webp" alt="Barbie City Shine AA, Kupfer, original" loading="lazy"></button>
+  <figcaption><p>Barbie City Shine AA, Kupfer, original</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="clueless.jpg">
+  <button class="AC-img" data-full="img/clueless-full.webp"><img src="img/clueless-thumb.webp" alt="Clueless Cher" loading="lazy"></button>
+  <figcaption><p>Clueless Cher</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="steffie_hispanic_90s.jpg">
+  <button class="AC-img" data-full="img/steffie_hispanic_90s-full.webp"><img src="img/steffie_hispanic_90s-thumb.webp" alt="Hispanic Barbie, 90er Jahre, Steffie-Gesicht" loading="lazy"></button>
+  <figcaption><p>Hispanic Barbie, 90er Jahre, Steffie-Gesicht</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="color_90s_AA.jpg">
+  <button class="AC-img" data-full="img/color_90s_aa-full.webp"><img src="img/color_90s_aa-thumb.webp" alt="Paint &#39;n Dazzle Christie, 1993" loading="lazy"></button>
+  <figcaption><p>Paint &#39;n Dazzle Christie, 1993</p><span class="AC-price">60 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="gigi_hadid_hybrid.jpg">
+  <button class="AC-img" data-full="img/gigi_hadid_hybrid-full.webp"><img src="img/gigi_hadid_hybrid-thumb.webp" alt="Hybrid mit Gigi Hadid" loading="lazy"></button>
+  <figcaption><p>Hybrid mit Gigi Hadid</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="daya_aa_modelmuse.webp">
+  <button class="AC-img" data-full="img/daya_aa_modelmuse-full.webp"><img src="img/daya_aa_modelmuse-thumb.webp" alt="Daya-Gesicht AA, Model Muse Körper" loading="lazy"></button>
+  <figcaption><p>Daya-Gesicht AA, Model Muse Körper</p><span class="AC-price">15 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="repro_dorothy_oz_ooak.jpg">
+  <button class="AC-img" data-full="img/repro_dorothy_oz_ooak-full.webp"><img src="img/repro_dorothy_oz_ooak-thumb.webp" alt="OOAK Dorothy (Der Zauberer von Oz), Repro-Basis" loading="lazy"></button>
+  <figcaption><p>OOAK Dorothy (Der Zauberer von Oz), Repro-Basis</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="ibtihaj_muhammad.webp">
+  <button class="AC-img" data-full="img/ibtihaj_muhammad-full.webp"><img src="img/ibtihaj_muhammad-thumb.webp" alt="Ibtihaj Muhammad, Barbie Shero" loading="lazy"></button>
+  <figcaption><p>Ibtihaj Muhammad, Barbie Shero</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="harleydavidson_2009.webp">
+  <button class="AC-img" data-full="img/harleydavidson_2009-full.webp"><img src="img/harleydavidson_2009-thumb.webp" alt="Harley-Davidson Barbie, 2009" loading="lazy"></button>
+  <figcaption><p>Harley-Davidson Barbie, 2009</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="extra_AA_mtm.jpg">
+  <button class="AC-img" data-full="img/extra_aa_mtm-full.webp"><img src="img/extra_aa_mtm-thumb.webp" alt="Barbie Extra AA, Made to Move Körper" loading="lazy"></button>
+  <figcaption><p>Barbie Extra AA, Made to Move Körper</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="franksinatra_1999.webp">
+  <button class="AC-img" data-full="img/franksinatra_1999-full.webp"><img src="img/franksinatra_1999-thumb.webp" alt="Frank Sinatra, 1999" loading="lazy"></button>
+  <figcaption><p>Frank Sinatra, 1999</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="looks_redhead_orig.jpg">
+  <button class="AC-img" data-full="img/looks_redhead_orig-full.webp"><img src="img/looks_redhead_orig-thumb.webp" alt="Barbie Looks, rothaarig, original" loading="lazy"></button>
+  <figcaption><p>Barbie Looks, rothaarig, original</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="holidayAA.jpg">
+  <button class="AC-img" data-full="img/holidayaa-full.webp"><img src="img/holidayaa-thumb.webp" alt="Holiday Barbie AA, 2024" loading="lazy"></button>
+  <figcaption><p>Holiday Barbie AA, 2024</p><span class="AC-price">30 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="dotw_chile.webp">
+  <button class="AC-img" data-full="img/dotw_chile-full.webp"><img src="img/dotw_chile-thumb.webp" alt="Dolls of the World Chile" loading="lazy"></button>
+  <figcaption><p>Dolls of the World Chile</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="sf_mackie.jpg">
+  <button class="AC-img" data-full="img/sf_mackie-full.webp"><img src="img/sf_mackie-thumb.webp" alt="Barbie Summer in San Francisco, Mackie-Gesicht, ohne Kleidung - rar!" loading="lazy"></button>
+  <figcaption><p>Barbie Summer in San Francisco, Mackie-Gesicht, ohne Kleidung - rar!</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="lunar_ny.jpg">
+  <button class="AC-img" data-full="img/lunar_ny-full.webp"><img src="img/lunar_ny-thumb.webp" alt="Lunar New Year Barbie, 2020" loading="lazy"></button>
+  <figcaption><p>Lunar New Year Barbie, 2020</p><span class="AC-price">55 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="ken_fashionista_rar.jpg">
+  <button class="AC-img" data-full="img/ken_fashionista_rar-full.webp"><img src="img/ken_fashionista_rar-thumb.webp" alt="Ken Fashionistas, rar" loading="lazy"></button>
+  <figcaption><p>Ken Fashionistas, rar</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="ritamoreno_nude.webp">
+  <button class="AC-img" data-full="img/ritamoreno_nude-full.webp"><img src="img/ritamoreno_nude-thumb.webp" alt="Rita Moreno, Inspiring Women, ohne Kleidung" loading="lazy"></button>
+  <figcaption><p>Rita Moreno, Inspiring Women, ohne Kleidung</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="mbili_looks_mtm.webp">
+  <button class="AC-img" data-full="img/mbili_looks_mtm-full.webp"><img src="img/mbili_looks_mtm-thumb.webp" alt="Mbili-Gesicht, Barbie Looks, Made to Move Körper" loading="lazy"></button>
+  <figcaption><p>Mbili-Gesicht, Barbie Looks, Made to Move Körper</p></figcaption>
+</figure>
+<figure class="AC-card" data-file="mermaid_tennis.webp">
+  <button class="AC-img" data-full="img/mermaid_tennis-full.webp"><img src="img/mermaid_tennis-thumb.webp" alt="Naomi Osaka Kopf auf Meerjungfrau-Körper" loading="lazy"></button>
+  <figcaption><p>Naomi Osaka Kopf auf Meerjungfrau-Körper</p><span class="AC-price">15 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="williams_playline_hybrid.jpg">
+  <button class="AC-img" data-full="img/williams_playline_hybrid-full.webp"><img src="img/williams_playline_hybrid-thumb.webp" alt="Hybrid: Venus Williams Kopf auf Playline-Körper" loading="lazy"></button>
+  <figcaption><p>Hybrid: Venus Williams Kopf auf Playline-Körper</p><span class="AC-price">12 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="yellow_colorhybrid.jpg">
+  <button class="AC-img" data-full="img/yellow_colorhybrid-full.webp"><img src="img/yellow_colorhybrid-thumb.webp" alt="Hybrid gelbe Haare" loading="lazy"></button>
+  <figcaption><p>Hybrid gelbe Haare</p><span class="AC-price">15 EUR</span></figcaption>
+</figure>
+<figure class="AC-card AC-card--full" data-file="beachken_80s.webp">
+  <button class="AC-img" data-full="img/beachken_80s-full.webp"><img src="img/beachken_80s-thumb.webp" alt="Beach Ken, 80er Jahre (Kopf lose)" loading="lazy"></button>
+  <figcaption><p>Beach Ken, 80er Jahre (Kopf lose)</p><span class="AC-price">10 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="rainbowhigh_gold.jpg">
+  <button class="AC-img" data-full="img/rainbowhigh_gold-full.webp"><img src="img/rainbowhigh_gold-thumb.webp" alt="Rainbow High Meline" loading="lazy"></button>
+  <figcaption><p>Rainbow High Meline</p><span class="AC-price">12 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="youcreate_heads.jpg">
+  <button class="AC-img" data-full="img/youcreate_heads-full.webp"><img src="img/youcreate_heads-thumb.webp" alt="Barbie You Create, 2 Köpfe" loading="lazy"></button>
+  <figcaption><p>Barbie You Create, 2 Köpfe</p><span class="AC-price">12 EUR pro Stk.</span></figcaption>
+</figure>
 </section>
 <footer class="AC-foot">Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
 </main>
