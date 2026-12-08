@@ -141,7 +141,7 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
 </head>
 <body>
 <main class="AC">
-<a class="AC-ig" href="https://instagram.com/dodadolls" target="_blank" rel="noopener">Instagram @dodadolls</a>
+<a class="AC-ig" href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">Kaufanfragen: @dodadollstore</a>
 <header class="AC-head">
   <h1>Austrian Fashion Doll Convention</h1>
   <p>Diese Puppen habe ich bei der Convention mit - komm vorbei und sag Hallo!</p>
@@ -149,7 +149,7 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
 <section class="AC-grid">
 ${cards}
 </section>
-<footer class="AC-foot">Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
+<footer class="AC-foot">Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
 </main>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
 <script>
