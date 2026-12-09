@@ -5,7 +5,7 @@ Standalone page (no site menu), German, hidden from Google (`noindex`), reached 
 
 ## Quick steps
 
-1. Copy doll photos into `ac-photos/`
+1. Copy doll photos into `ac-photos/` (loose dolls) or `ac-photos/boxed/` (boxed dolls)
 2. Write descriptions/prices in `ac-photos/dolls.json` (optional)
 3. In the terminal, in the `dodadolls` folder: `npm run ac`
 4. Check the page: open `src/ac/index.html` in the browser
@@ -16,8 +16,9 @@ Standalone page (no site menu), German, hidden from Google (`noindex`), reached 
 
 | Path | What | Online? |
 |---|---|---|
-| `ac-photos/` | your original photos (jpg, png, webp) | no (gitignored) |
-| `ac-photos/dolls.json` | order, descriptions, prices, reserved | no (only in git) |
+| `ac-photos/` | your original photos of loose dolls (jpg, png, webp) | no (gitignored) |
+| `ac-photos/boxed/` | your original photos of boxed dolls | no (gitignored) |
+| `ac-photos/dolls.json` | order, descriptions, prices | no (only in git) |
 | `scripts/build-ac.ts` | the build script | no |
 | `scripts/arrange-ac.ts` | arrange mode (local only) | no |
 | `src/ac/index.html` | generated page - don't edit by hand, gets overwritten | yes |
@@ -30,7 +31,8 @@ Standalone page (no site menu), German, hidden from Google (`noindex`), reached 
 
 - Formats: jpg, jpeg, png, webp. **iPhone HEIC is skipped** - export as jpg first.
 - File names can be anything (umlauts, spaces ok). The script makes web-safe names.
-- **Every photo in `ac-photos/` goes online**, even if not listed in `dolls.json`. Don't keep private photos there.
+- Photos in `ac-photos/boxed/` go into the "OVP" section below the loose dolls. As soon as there is one, the page gets two jump buttons at the top ("Lose Puppen" / "OVP").
+- **Every photo in `ac-photos/` and `ac-photos/boxed/` goes online**, even if not listed in `dolls.json`. Don't keep private photos there.
 - Two photos with too-similar names (e.g. `midge.jpg` + `midge.png`) stop the script - rename one.
 - Each photo becomes 2 webp files: 600px (grid) and 1600px (tap to enlarge). Location/camera data is removed.
 - By default the grid fills each 3:4 box (same shape as the camera photos) (edges may be cut). Dolls marked `"full": true` show the whole photo (see-through background around it). Easiest to set in arrange mode.
@@ -45,8 +47,7 @@ A list. The order here = order on the page.
   {
     "file": "Steffie Pink.jpg",
     "description": "Reroot mit Mohair, handgenähtes Kleid",
-    "price": "45 EUR",
-    "reserved": true
+    "price": "45 EUR"
   },
   { "file": "midge-90s.jpg", "price": "30 EUR" },
   { "file": "whitney.jpg" }
@@ -55,18 +56,18 @@ A list. The order here = order on the page.
 
 - `file` - required, exact photo file name incl. extension
 - `description` - optional, German text, umlauts ok
-- `price` - optional, any text, e.g. `"45 EUR"` - shown as bold blue pill
-- `reserved` - optional, `true` shows pink "RESERVIERT" tag on the photo
+- `price` - optional, any text, e.g. `"45 EUR"` - shown big and bold below the description
 - `todo` - optional private note (never shown on the page). `npm run ac` lists all open todos - delete the line when done.
 - `full` - optional, `true` shows the whole photo instead of filling the box (for full-body/dress shots)
-- Photos not in the list appear at the end (alphabetical), without text
+- Boxed dolls: just the file name, no `boxed/` in front (e.g. `"file": "allan_repro_silkstone.webp"`)
+- Photos not in the list appear at the end of the loose dolls (alphabetical), without text
 - Watch the commas: every `{ ... }` except the last one needs a `,` after it. No comma after the last field inside `{ }`.
 - Empty list = `[]`
 
 ## Arrange mode (order + whole photo, on the laptop)
 
 1. `npm run ac:arrange` - builds the page and opens it in the browser (http://127.0.0.1:4321)
-2. Drag dolls with the mouse to reorder. Tip: make the browser window narrow to see the phone layout (2 columns).
+2. Drag dolls with the mouse to reorder. Dolls can only move within their section (loose or boxed). Tip: make the browser window narrow to see the phone layout (2 columns).
 3. Button on each photo top-left: "zugeschnitten" (box filled) / "ganzes Foto" (whole photo)
 4. "Speichern" (bottom right) - writes the order + whole-photo choice into `dolls.json` and rebuilds the page (takes a few seconds)
 5. Stop with `Ctrl+C` in the terminal, then `./publish`

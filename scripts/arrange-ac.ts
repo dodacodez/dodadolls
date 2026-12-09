@@ -1,4 +1,4 @@
-// Local-only arrange mode for the convention page: drag dolls into order, toggle "whole photo",
+// Local-only arrange mode for the convention page: drag dolls into order (within loose/boxed), toggle "whole photo",
 // save writes ac-photos/dolls.json and rebuilds src/ac. Never published.
 // Run: npm run ac:arrange  (stop with Ctrl+C)
 import { createServer } from "node:http";
@@ -35,8 +35,9 @@ const arrangeCss = `
 `;
 
 const arrangeJs = `
-var grid = document.querySelector(".AC-grid");
+var main = document.querySelector(".AC");
 var dragged = null;
+
 var bar = document.createElement("div");
 bar.className = "AR-bar";
 bar.innerHTML = '<span id="ar-status">Arrange-Modus</span><button id="ar-save">Speichern</button>';
@@ -46,7 +47,7 @@ document.body.append(bar);
 document.addEventListener("click", function (e) { if (e.target.closest(".AC-img")) e.stopPropagation(); }, true);
 
 function label(card) { return card.classList.contains("AC-card--full") ? "ganzes Foto" : "zugeschnitten"; }
-for (const card of grid.querySelectorAll(".AC-card")) {
+for (const card of main.querySelectorAll(".AC-card")) {
   card.draggable = true;
   var t = document.createElement("button");
   t.type = "button";
@@ -63,16 +64,17 @@ for (const card of grid.querySelectorAll(".AC-card")) {
 
 function changed() { document.getElementById("ar-status").textContent = "Nicht gespeichert"; }
 
-grid.addEventListener("dragstart", function (e) {
+main.addEventListener("dragstart", function (e) {
   dragged = e.target.closest(".AC-card");
   dragged.classList.add("AR-dragging");
   e.dataTransfer.setData("text/plain", "");
 });
-grid.addEventListener("dragend", function () { dragged.classList.remove("AR-dragging"); dragged = null; });
-grid.addEventListener("dragover", function (e) {
+main.addEventListener("dragend", function () { dragged.classList.remove("AR-dragging"); dragged = null; });
+main.addEventListener("dragover", function (e) {
   e.preventDefault();
   var over = e.target.closest(".AC-card");
-  if (!dragged || !over || over === dragged) return;
+  // loose/boxed is decided by the folder (ac-photos/boxed), so only reorder within a section
+  if (!dragged || !over || over === dragged || over.parentNode !== dragged.parentNode) return;
   var r = over.getBoundingClientRect();
   over.parentNode.insertBefore(dragged, e.clientX < r.left + r.width / 2 ? over : over.nextSibling);
   changed();
@@ -82,7 +84,7 @@ document.getElementById("ar-save").addEventListener("click", async function (e) 
   var status = document.getElementById("ar-status");
   e.target.disabled = true;
   status.textContent = "Speichert + baut Seite neu...";
-  var order = [...grid.querySelectorAll(".AC-card")].map(function (c) {
+  var order = [...main.querySelectorAll(".AC-card")].map(function (c) {
     return { file: c.dataset.file, full: c.classList.contains("AC-card--full") };
   });
   var res = await fetch("/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(order) });
@@ -124,7 +126,10 @@ createServer(async (req, res) => {
         if (body.length > 1_000_000) throw new Error("request too big");
       }
       const order: Placement[] = JSON.parse(body);
-      const photos = (await readdir(photosDir)).map((f) => f.normalize("NFC"));
+      const photos = [
+        ...(await readdir(photosDir)),
+        ...(await readdir(join(photosDir, "boxed")).catch(() => [] as string[])),
+      ].map((f) => f.normalize("NFC"));
       if (!Array.isArray(order) || order.some((o) => typeof o.file !== "string" || !photos.includes(o.file))) {
         res.writeHead(400).end("unknown photo, reload the page");
         return;

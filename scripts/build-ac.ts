@@ -9,7 +9,6 @@ type Doll = {
   file: string;
   description?: string;
   price?: string;
-  reserved?: boolean;
   // show the whole photo instead of cropping it to the 3:4 box
   full?: boolean;
   // private note, never shown on the page
@@ -18,20 +17,31 @@ type Doll = {
 
 const root = join(import.meta.dirname, "..");
 const photosDir = join(root, "ac-photos");
+// photos in here go into the "OVP" section
+const boxedDir = join(photosDir, "boxed");
 const outDir = join(root, "src/ac");
 const imgDir = join(outDir, "img");
 // same sharp settings as endopedia's optimize-images.js (webp q90, fit inside, no enlargement)
 const sizes = { thumb: 600, full: 1600 };
 
 const imageExt = /\.(jpe?g|png|webp)$/i;
-// NFC: macOS can return decomposed umlauts, which would not match dolls.json
-const allFiles = (await readdir(photosDir)).filter((f) => !f.startsWith(".")).map((f) => f.normalize("NFC"));
-const photos = allFiles.filter((f) => imageExt.test(f)).sort();
-for (const f of allFiles) {
-  if (f !== "dolls.json" && !imageExt.test(f)) {
-    console.warn(`WARN: ${f} skipped (only jpg/png/webp supported, export HEIC as jpg)`);
+async function imageFiles({ dir }: { dir: string }) {
+  // NFC: macOS can return decomposed umlauts, which would not match dolls.json
+  const files = (await readdir(dir).catch(() => [] as string[]))
+    .filter((f) => !f.startsWith("."))
+    .map((f) => f.normalize("NFC"));
+  for (const f of files) {
+    if (f !== "dolls.json" && f !== "boxed" && !imageExt.test(f)) {
+      console.warn(`WARN: ${f} skipped (only jpg/png/webp supported, export HEIC as jpg)`);
+    }
   }
+  return files.filter((f) => imageExt.test(f)).sort();
 }
+const loosePhotos = await imageFiles({ dir: photosDir });
+const boxedPhotos = await imageFiles({ dir: boxedDir });
+const inBoth = loosePhotos.find((f) => boxedPhotos.includes(f));
+if (inBoth) throw new Error(`"${inBoth}" is in ac-photos and in ac-photos/boxed, keep only one`);
+const photos = [...loosePhotos, ...boxedPhotos];
 
 const listed: Doll[] = JSON.parse(await readFile(join(photosDir, "dolls.json"), "utf8"));
 if (!Array.isArray(listed)) throw new Error("dolls.json must be a list: [ {...}, {...} ]");
@@ -64,7 +74,7 @@ for (const doll of dolls) {
   for (const [label, px] of Object.entries(sizes)) {
     const name = `${slugs.get(doll.file)}-${label}.webp`;
     expected.add(name);
-    await sharp(join(photosDir, doll.file))
+    await sharp(join(boxedPhotos.includes(doll.file) ? boxedDir : photosDir, doll.file))
       .autoOrient()
       .resize(px, px, { fit: "inside", withoutEnlargement: true })
       .webp({ quality: 90 })
@@ -81,23 +91,26 @@ function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
-const cards = dolls
-  .map((d) => {
-    const base = `img/${slugs.get(d.file)}`;
-    const caption =
-      d.description || d.price
-        ? `<figcaption>${d.description ? `<p>${esc(d.description)}</p>` : ""}${
-            d.price ? `<span class="AC-price">${esc(d.price)}</span>` : ""
-          }</figcaption>`
-        : "";
-    return `<figure class="AC-card${d.full ? " AC-card--full" : ""}" data-file="${esc(d.file)}">
-  <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy">${
-    d.reserved ? `<span class="AC-badge">reserviert</span>` : ""
-  }</button>
+function cards({ boxed }: { boxed: boolean }) {
+  return dolls
+    .filter((d) => boxedPhotos.includes(d.file) === boxed)
+    .map((d) => {
+      const base = `img/${slugs.get(d.file)}`;
+      const caption =
+        d.description || d.price
+          ? `<figcaption>${d.description ? `<p>${esc(d.description)}</p>` : ""}${
+              d.price ? `<span class="AC-price">${esc(d.price)}</span>` : ""
+            }</figcaption>`
+          : "";
+      return `<figure class="AC-card${d.full ? " AC-card--full" : ""}" data-file="${esc(d.file)}">
+  <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy"></button>
   ${caption}
 </figure>`;
-  })
-  .join("\n");
+    })
+    .join("\n");
+}
+const boxedCount = dolls.filter((d) => boxedPhotos.includes(d.file)).length;
+const looseCount = dolls.length - boxedCount;
 
 const html = `<!DOCTYPE html>
 <html lang="de">
@@ -120,18 +133,23 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -we
 .AC-head { text-align: center; margin-bottom: 24px; padding-top: 28px; }
 .AC-head h1 { margin: 0 0 4px; font-size: 2rem; }
 .AC-head p { margin: 0; font-family: "Baloo Tamma 2", cursive; font-size: 1.1rem; }
+html { scroll-behavior: smooth; }
+.AC-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.AC-nav a { color: #fff; background: #300bb5; text-decoration: none; font-weight: 800; padding: 8px 16px; border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.AC-section { scroll-margin-top: 16px; }
+.AC-section + .AC-section { margin-top: 40px; }
+.AC-section h2 { text-align: center; margin: 0 0 16px; font-size: 1.5rem; }
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
 .AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
 .AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
-.AC-badge { position: absolute; bottom: 10px; right: 10px; background: hotpink; color: #fff; font-size: .95rem; font-weight: bold;
-  text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }
 .AC-card figcaption p { margin: 2px 0 0; font-size: .95rem; }
-.AC-price { display: inline-block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
-  color: #fff; background: #300bb5; padding: 2px 10px; border-radius: 12px; margin-top: 4px; }
+.AC-price { display: block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
+  margin-top: 4px; }
 .AC-foot { text-align: center; margin-top: 32px; font-family: "Baloo Tamma 2", cursive; opacity: .85; }
 .AC-foot a { color: #fff; }
 dialog { border: 0; padding: 0; background: none; max-width: 95vw; max-height: 95vh; }
@@ -146,14 +164,35 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <h1>Austrian Fashion Doll Convention</h1>
   <p>Diese Puppen habe ich bei der Convention mit - komm vorbei und sag Hallo!</p>
 </header>
-<section class="AC-grid">
-${cards}
+${
+  boxedCount
+    ? `<nav class="AC-nav">
+  <a href="#lose">Lose Puppen (${looseCount})</a>
+  <a href="#ovp">OVP (${boxedCount})</a>
+</nav>`
+    : ""
+}
+<section class="AC-section" id="lose">
+${boxedCount ? "<h2>Lose Puppen</h2>" : ""}
+<div class="AC-grid">
+${cards({ boxed: false })}
+</div>
 </section>
+${
+  boxedCount
+    ? `<section class="AC-section" id="ovp">
+<h2>OVP</h2>
+<div class="AC-grid">
+${cards({ boxed: true })}
+</div>
+</section>`
+    : ""
+}
 <footer class="AC-foot">Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
 </main>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
 <script>
-  document.querySelector(".AC-grid").addEventListener("click", function (e) {
+  document.querySelector(".AC").addEventListener("click", function (e) {
     const btn = e.target.closest(".AC-img");
     if (!btn) return;
     lbimg.src = btn.dataset.full;

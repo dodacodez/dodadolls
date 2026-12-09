@@ -19,18 +19,23 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -we
 .AC-head { text-align: center; margin-bottom: 24px; padding-top: 28px; }
 .AC-head h1 { margin: 0 0 4px; font-size: 2rem; }
 .AC-head p { margin: 0; font-family: "Baloo Tamma 2", cursive; font-size: 1.1rem; }
+html { scroll-behavior: smooth; }
+.AC-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.AC-nav a { color: #fff; background: #300bb5; text-decoration: none; font-weight: 800; padding: 8px 16px; border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.AC-section { scroll-margin-top: 16px; }
+.AC-section + .AC-section { margin-top: 40px; }
+.AC-section h2 { text-align: center; margin: 0 0 16px; font-size: 1.5rem; }
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
 .AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
 .AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
-.AC-badge { position: absolute; bottom: 10px; right: 10px; background: hotpink; color: #fff; font-size: .95rem; font-weight: bold;
-  text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }
 .AC-card figcaption p { margin: 2px 0 0; font-size: .95rem; }
-.AC-price { display: inline-block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
-  color: #fff; background: #300bb5; padding: 2px 10px; border-radius: 12px; margin-top: 4px; }
+.AC-price { display: block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
+  margin-top: 4px; }
 .AC-foot { text-align: center; margin-top: 32px; font-family: "Baloo Tamma 2", cursive; opacity: .85; }
 .AC-foot a { color: #fff; }
 dialog { border: 0; padding: 0; background: none; max-width: 95vw; max-height: 95vh; }
@@ -45,7 +50,13 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <h1>Austrian Fashion Doll Convention</h1>
   <p>Diese Puppen habe ich bei der Convention mit - komm vorbei und sag Hallo!</p>
 </header>
-<section class="AC-grid">
+<nav class="AC-nav">
+  <a href="#lose">Lose Puppen (36)</a>
+  <a href="#ovp">OVP (12)</a>
+</nav>
+<section class="AC-section" id="lose">
+<h2>Lose Puppen</h2>
+<div class="AC-grid">
 <figure class="AC-card" data-file="allstars_1989_hybrid.webp">
   <button class="AC-img" data-full="img/allstars_1989_hybrid-full.webp"><img src="img/allstars_1989_hybrid-thumb.webp" alt="Hybrid: Barbie All Stars Kopf (1989) auf Playline-Körper" loading="lazy"></button>
   <figcaption><p>Hybrid: Barbie All Stars Kopf (1989) auf Playline-Körper</p><span class="AC-price">15 EUR</span></figcaption>
@@ -81,10 +92,6 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
 <figure class="AC-card" data-file="clone_AA_80s.jpg">
   <button class="AC-img" data-full="img/clone_aa_80s-full.webp"><img src="img/clone_aa_80s-thumb.webp" alt="Clone-Puppe AA, 80er Jahre" loading="lazy"></button>
   <figcaption><p>Clone-Puppe AA, 80er Jahre</p></figcaption>
-</figure>
-<figure class="AC-card" data-file="allan_repro_silkstone.webp">
-  <button class="AC-img" data-full="img/allan_repro_silkstone-full.webp"><img src="img/allan_repro_silkstone-thumb.webp" alt="Allan Reproduktion, Silkstone" loading="lazy"></button>
-  <figcaption><p>Allan Reproduktion, Silkstone</p></figcaption>
 </figure>
 <figure class="AC-card" data-file="music_festival_boho.jpg">
   <button class="AC-img" data-full="img/music_festival_boho-full.webp"><img src="img/music_festival_boho-thumb.webp" alt="Barbie Music Festival, Boho-Look" loading="lazy"></button>
@@ -194,12 +201,66 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/youcreate_heads-full.webp"><img src="img/youcreate_heads-thumb.webp" alt="Barbie You Create, 2 Köpfe" loading="lazy"></button>
   <figcaption><p>Barbie You Create, 2 Köpfe</p><span class="AC-price">12 EUR pro Stk.</span></figcaption>
 </figure>
+</div>
+</section>
+<section class="AC-section" id="ovp">
+<h2>OVP</h2>
+<div class="AC-grid">
+<figure class="AC-card" data-file="allan_repro_silkstone.webp">
+  <button class="AC-img" data-full="img/allan_repro_silkstone-full.webp"><img src="img/allan_repro_silkstone-thumb.webp" alt="Allan Reproduktion, Silkstone" loading="lazy"></button>
+  <figcaption><p>Allan Reproduktion, Silkstone</p><span class="AC-price">88 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_143509.jpg">
+  <button class="AC-img" data-full="img/img_20261209_143509-full.webp"><img src="img/img_20261209_143509-thumb.webp" alt="Riviera Barbie, 80er" loading="lazy"></button>
+  <figcaption><p>Riviera Barbie, 80er</p><span class="AC-price">50 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_143925.jpg">
+  <button class="AC-img" data-full="img/img_20261209_143925-full.webp"><img src="img/img_20261209_143925-thumb.webp" alt="Fashion Play / Modespass Barbie, 80er, Beine verfärbt" loading="lazy"></button>
+  <figcaption><p>Fashion Play / Modespass Barbie, 80er, Beine verfärbt</p><span class="AC-price">50 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144117.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144117-full.webp"><img src="img/img_20261209_144117-thumb.webp" alt="Party Pretty Barbie, Target Exclusive, 80er" loading="lazy"></button>
+  <figcaption><p>Party Pretty Barbie, Target Exclusive, 80er</p><span class="AC-price">60 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144128.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144128-full.webp"><img src="img/img_20261209_144128-thumb.webp" alt="Kayla Fashion Photo (Freundin von Barbie) mit Kamera" loading="lazy"></button>
+  <figcaption><p>Kayla Fashion Photo (Freundin von Barbie) mit Kamera</p><span class="AC-price">75 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144552.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144552-full.webp"><img src="img/img_20261209_144552-thumb.webp" alt="School Spirit Barbie, Special Limited Edition, 90er" loading="lazy"></button>
+  <figcaption><p>School Spirit Barbie, Special Limited Edition, 90er</p><span class="AC-price">60 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144609.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144609-full.webp"><img src="img/img_20261209_144609-thumb.webp" alt="Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt" loading="lazy"></button>
+  <figcaption><p>Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt</p><span class="AC-price">10 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144617.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144617-full.webp"><img src="img/img_20261209_144617-thumb.webp" alt="Barbie Meerjungfrau, brünett, Tori-Gesicht" loading="lazy"></button>
+  <figcaption><p>Barbie Meerjungfrau, brünett, Tori-Gesicht</p><span class="AC-price">17 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_144625.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144625-full.webp"><img src="img/img_20261209_144625-thumb.webp" alt="3 Looks / Modenzauber Barbie, 90er" loading="lazy"></button>
+  <figcaption><p>3 Looks / Modenzauber Barbie, 90er</p><span class="AC-price">75 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_145320.jpg">
+  <button class="AC-img" data-full="img/img_20261209_145320-full.webp"><img src="img/img_20261209_145320-thumb.webp" alt="Barbie Signature Gloria Estefan" loading="lazy"></button>
+  <figcaption><p>Barbie Signature Gloria Estefan</p><span class="AC-price">75 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_145358.jpg">
+  <button class="AC-img" data-full="img/img_20261209_145358-full.webp"><img src="img/img_20261209_145358-thumb.webp" alt="Easter Style Barbie, Special Edition, 1997" loading="lazy"></button>
+  <figcaption><p>Easter Style Barbie, Special Edition, 1997</p><span class="AC-price">40 EUR</span></figcaption>
+</figure>
+<figure class="AC-card" data-file="IMG_20261209_145422.jpg">
+  <button class="AC-img" data-full="img/img_20261209_145422-full.webp"><img src="img/img_20261209_145422-thumb.webp" alt="Pink Ribbon Barbie, 2007" loading="lazy"></button>
+  <figcaption><p>Pink Ribbon Barbie, 2007</p><span class="AC-price">80 EUR</span></figcaption>
+</figure>
+</div>
 </section>
 <footer class="AC-foot">Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
 </main>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
 <script>
-  document.querySelector(".AC-grid").addEventListener("click", function (e) {
+  document.querySelector(".AC").addEventListener("click", function (e) {
     const btn = e.target.closest(".AC-img");
     if (!btn) return;
     lbimg.src = btn.dataset.full;

@@ -45,11 +45,6 @@
     "price": ""
   },
   {
-    "file": "allan_repro_silkstone.webp",
-    "description": "Allan Reproduktion, Silkstone",
-    "price": ""
-  },
-  {
     "file": "music_festival_boho.jpg",
     "description": "Barbie Music Festival, Boho-Look",
     "price": ""
@@ -171,9 +166,9 @@
   },
   {
     "file": "beachken_80s.webp",
-    "full": true,
     "description": "Beach Ken, 80er Jahre (Kopf lose)",
-    "price": "10 EUR"
+    "price": "10 EUR",
+    "full": true
   },
   {
     "file": "rainbowhigh_gold.jpg",
@@ -184,5 +179,65 @@
     "file": "youcreate_heads.jpg",
     "description": "Barbie You Create, 2 Köpfe",
     "price": "12 EUR pro Stk."
+  },
+  {
+    "file": "allan_repro_silkstone.webp",
+    "description": "Allan Reproduktion, Silkstone",
+    "price": "88 EUR"
+  },
+  {
+    "file": "IMG_20261209_143509.jpg",
+    "description": "Riviera Barbie, 80er",
+    "price": "50 EUR"
+  },
+  {
+    "file": "IMG_20261209_143925.jpg",
+    "description": "Fashion Play / Modespass Barbie, 80er, Beine verfärbt",
+    "price": "50 EUR"
+  },
+  {
+    "file": "IMG_20261209_144117.jpg",
+    "description": "Party Pretty Barbie, Target Exclusive, 80er",
+    "price": "60 EUR"
+  },
+  {
+    "file": "IMG_20261209_144128.jpg",
+    "description": "Kayla Fashion Photo (Freundin von Barbie) mit Kamera",
+    "price": "75 EUR"
+  },
+  {
+    "file": "IMG_20261209_144552.jpg",
+    "description": "School Spirit Barbie, Special Limited Edition, 90er",
+    "price": "60 EUR"
+  },
+  {
+    "file": "IMG_20261209_144609.jpg",
+    "description": "Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt",
+    "price": "10 EUR"
+  },
+  {
+    "file": "IMG_20261209_144617.jpg",
+    "description": "Barbie Meerjungfrau, brünett, Tori-Gesicht",
+    "price": "17 EUR"
+  },
+  {
+    "file": "IMG_20261209_144625.jpg",
+    "description": "3 Looks / Modenzauber Barbie, 90er",
+    "price": "75 EUR"
+  },
+  {
+    "file": "IMG_20261209_145320.jpg",
+    "description": "Barbie Signature Gloria Estefan",
+    "price": "75 EUR"
+  },
+  {
+    "file": "IMG_20261209_145358.jpg",
+    "description": "Easter Style Barbie, Special Edition, 1997",
+    "price": "40 EUR"
+  },
+  {
+    "file": "IMG_20261209_145422.jpg",
+    "description": "Pink Ribbon Barbie, 2007",
+    "price": "80 EUR"
   }
 ]
