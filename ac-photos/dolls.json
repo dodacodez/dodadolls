@@ -7,17 +7,17 @@
   {
     "file": "mermaid_create_ooak.jpg",
     "description": "OOAK: Barbie Create Pazette Kopf auf Meerjungfrau-Körper (2026)",
-    "price": ""
+    "price": "32 EUR"
   },
   {
     "file": "xmas_mackie_redressed.jpg",
     "description": "Holiday Surprise Barbie 2000, Mackie-Gesicht, neu eingekleidet",
-    "price": ""
+    "price": "42 EUR"
   },
   {
     "file": "angel_ooak.jpg",
     "description": "OOAK Barbie Engel",
-    "price": ""
+    "price": "27 EUR"
   },
   {
     "file": "kissing_steffie.jpg",
@@ -27,7 +27,7 @@
   {
     "file": "australian.jpg",
     "description": "Dolls of the World Australia, Passport-Serie 2011",
-    "price": ""
+    "price": "55 EUR"
   },
   {
     "file": "barbie_80s_beach.jpg",
@@ -37,17 +37,19 @@
   {
     "file": "cityshine_redhead.jpg",
     "description": "Barbie City Shine, rothaarig",
-    "price": ""
+    "price": "70 EUR"
   },
   {
     "file": "clone_AA_80s.jpg",
-    "description": "Clone-Puppe AA, 80er Jahre",
-    "price": ""
+    "description": "Vintage Steffi AA, 80er Jahre",
+    "price": "30 EUR",
+    "rare": true
   },
   {
     "file": "music_festival_boho.jpg",
     "description": "Barbie Music Festival, Boho-Look",
-    "price": ""
+    "price": "110 EUR",
+    "rare": true
   },
   {
     "file": "dempsey_ken.jpg",
@@ -57,27 +59,28 @@
   {
     "file": "cityshine_copper_AA_orig.jpg",
     "description": "Barbie City Shine AA, Kupfer, original",
-    "price": ""
+    "price": "99 EUR"
   },
   {
     "file": "clueless.jpg",
     "description": "Clueless Cher",
-    "price": ""
+    "price": "40 EUR"
   },
   {
     "file": "steffie_hispanic_90s.jpg",
     "description": "Hispanic Barbie, 90er Jahre, Steffie-Gesicht",
-    "price": ""
+    "price": "32 EUR"
   },
   {
     "file": "color_90s_AA.jpg",
     "description": "Paint 'n Dazzle Christie, 1993",
-    "price": "60 EUR"
+    "price": "60 EUR",
+    "rare": true
   },
   {
     "file": "gigi_hadid_hybrid.jpg",
     "description": "Hybrid mit Gigi Hadid",
-    "price": ""
+    "price": "45 EUR"
   },
   {
     "file": "daya_aa_modelmuse.webp",
@@ -86,33 +89,33 @@
   },
   {
     "file": "repro_dorothy_oz_ooak.jpg",
-    "description": "OOAK Dorothy (Der Zauberer von Oz), Repro-Basis",
-    "price": ""
+    "description": "OOAK Dorothy (Der Zauberer von Oz), Repro",
+    "price": "30 EUR"
   },
   {
     "file": "ibtihaj_muhammad.webp",
-    "description": "Ibtihaj Muhammad, Barbie Shero",
-    "price": ""
+    "description": "Ibtihaj Muhammad, Barbie Shero (Zubehör unvollständig)",
+    "price": "55 EUR"
   },
   {
     "file": "harleydavidson_2009.webp",
     "description": "Harley-Davidson Barbie, 2009",
-    "price": ""
+    "price": "52 EUR"
   },
   {
     "file": "extra_AA_mtm.jpg",
     "description": "Barbie Extra AA, Made to Move Körper",
-    "price": ""
+    "price": "27 EUR"
   },
   {
     "file": "franksinatra_1999.webp",
     "description": "Frank Sinatra, 1999",
-    "price": ""
+    "price": "35 EUR"
   },
   {
     "file": "looks_redhead_orig.jpg",
     "description": "Barbie Looks, rothaarig, original",
-    "price": ""
+    "price": "55 EUR"
   },
   {
     "file": "holidayAA.jpg",
@@ -122,12 +125,13 @@
   {
     "file": "dotw_chile.webp",
     "description": "Dolls of the World Chile",
-    "price": ""
+    "price": "24 EUR"
   },
   {
     "file": "sf_mackie.jpg",
-    "description": "Barbie Summer in San Francisco, Mackie-Gesicht, ohne Kleidung - rar!",
-    "price": ""
+    "description": "Barbie Summer in San Francisco, Mackie-Gesicht",
+    "price": "45 EUR",
+    "rare": true
   },
   {
     "file": "lunar_ny.jpg",
@@ -136,18 +140,20 @@
   },
   {
     "file": "ken_fashionista_rar.jpg",
-    "description": "Ken Fashionistas, rar",
-    "price": ""
+    "description": "Ken Fashionistas Stylin' Stripes 2015",
+    "price": "30 EUR",
+    "rare": true,
+    "zoom": 1.3
   },
   {
     "file": "ritamoreno_nude.webp",
     "description": "Rita Moreno, Inspiring Women, ohne Kleidung",
-    "price": ""
+    "price": "45 EUR"
   },
   {
     "file": "mbili_looks_mtm.webp",
     "description": "Mbili-Gesicht, Barbie Looks, Made to Move Körper",
-    "price": ""
+    "price": "22 EUR"
   },
   {
     "file": "mermaid_tennis.webp",
@@ -193,7 +199,8 @@
   {
     "file": "IMG_20261209_144117.jpg",
     "description": "Party Pretty Barbie, Target Exclusive, 80er",
-    "price": "60 EUR"
+    "price": "60 EUR",
+    "rare": true
   },
   {
     "file": "aa_silkstone_besttoatea.jpg",
@@ -203,7 +210,8 @@
   {
     "file": "IMG_20261209_144128.jpg",
     "description": "Kayla Fashion Photo (Freundin von Barbie) mit Kamera",
-    "price": "75 EUR"
+    "price": "75 EUR",
+    "rare": true
   },
   {
     "file": "IMG_20261209_144625.jpg",
@@ -239,11 +247,12 @@
     "file": "heartfamily_kidsonparade.webp",
     "description": "The Heart Family visits Disneyland, Kids on Parade: Pluto Flugzeug und Baby Mädchen",
     "price": "50 EUR",
-    "full": true
+    "full": true,
+    "rare": true
   },
   {
     "file": "IMG_20261209_144609.jpg",
-    "description": "Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt",
+    "description": "Barbie Color Reveal, Winter-Edition, nur Puppe, versiegelt",
     "price": "10 EUR"
   },
   {

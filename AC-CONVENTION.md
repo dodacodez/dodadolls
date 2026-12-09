@@ -58,6 +58,8 @@ A list. The order here = order on the page.
 - `description` - optional, German text, umlauts ok
 - `price` - optional, any text, e.g. `"45 EUR"` - shown big and bold below the description
 - `todo` - optional private note (never shown on the page). `npm run ac` lists all open todos - delete the line when done.
+- `rare` - optional, `true` shows a blue "RAR!" tag on the photo (bottom right). Use for a few dolls only
+- `zoom` - optional number, zooms into the middle of the grid photo, e.g. `1.3` = 30% closer. Tap-to-enlarge still shows the whole photo
 - `full` - optional, `true` shows the whole photo instead of filling the box (for full-body/dress shots)
 - Boxed dolls: just the file name, no `boxed/` in front (e.g. `"file": "allan_repro_silkstone.webp"`)
 - Photos not in the list appear at the end of the loose dolls (alphabetical), without text

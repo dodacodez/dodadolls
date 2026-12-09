@@ -11,6 +11,10 @@ type Doll = {
   price?: string;
   // show the whole photo instead of cropping it to the 3:4 box
   full?: boolean;
+  // shows a "RAR!" tag on the photo
+  rare?: boolean;
+  // zooms into the middle of the grid photo, e.g. 1.3 (tap-to-enlarge still shows the whole photo)
+  zoom?: number;
   // private note, never shown on the page
   todo?: string;
 };
@@ -103,7 +107,11 @@ function cards({ boxed }: { boxed: boolean }) {
             }</figcaption>`
           : "";
       return `<figure class="AC-card${d.full ? " AC-card--full" : ""}" data-file="${esc(d.file)}">
-  <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy"></button>
+  <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy"${
+    d.zoom ? ` style="transform: scale(${Number(d.zoom)})"` : ""
+  }>${
+    d.rare ? `<span class="AC-rare">rar!</span>` : ""
+  }</button>
   ${caption}
 </figure>`;
     })
@@ -143,9 +151,11 @@ html { scroll-behavior: smooth; }
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
 .AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
-.AC-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
+.AC-img { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
+.AC-rare { position: absolute; bottom: 10px; right: 10px; background: #300bb5; color: #fff; font-size: .95rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }
 .AC-card figcaption p { margin: 2px 0 0; font-size: .95rem; }
 .AC-price { display: block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
