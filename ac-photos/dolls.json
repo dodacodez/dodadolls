@@ -181,11 +181,6 @@
     "price": "12 EUR pro Stk."
   },
   {
-    "file": "allan_repro_silkstone.webp",
-    "description": "Allan Reproduktion, Silkstone",
-    "price": "88 EUR"
-  },
-  {
     "file": "IMG_20261209_143509.jpg",
     "description": "Riviera Barbie, 80er",
     "price": "50 EUR"
@@ -201,8 +196,18 @@
     "price": "60 EUR"
   },
   {
+    "file": "aa_silkstone_besttoatea.jpg",
+    "description": "Barbie Silkstone Best to a Tea, AA",
+    "price": "130 EUR"
+  },
+  {
     "file": "IMG_20261209_144128.jpg",
     "description": "Kayla Fashion Photo (Freundin von Barbie) mit Kamera",
+    "price": "75 EUR"
+  },
+  {
+    "file": "IMG_20261209_144625.jpg",
+    "description": "3 Looks / Modenzauber Barbie, 90er",
     "price": "75 EUR"
   },
   {
@@ -211,19 +216,14 @@
     "price": "60 EUR"
   },
   {
-    "file": "IMG_20261209_144609.jpg",
-    "description": "Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt",
-    "price": "10 EUR"
+    "file": "IMG_20261209_145422.jpg",
+    "description": "Pink Ribbon Barbie, 2007",
+    "price": "80 EUR"
   },
   {
     "file": "IMG_20261209_144617.jpg",
     "description": "Barbie Meerjungfrau, brünett, Tori-Gesicht",
     "price": "17 EUR"
-  },
-  {
-    "file": "IMG_20261209_144625.jpg",
-    "description": "3 Looks / Modenzauber Barbie, 90er",
-    "price": "75 EUR"
   },
   {
     "file": "IMG_20261209_145320.jpg",
@@ -236,8 +236,19 @@
     "price": "40 EUR"
   },
   {
-    "file": "IMG_20261209_145422.jpg",
-    "description": "Pink Ribbon Barbie, 2007",
-    "price": "80 EUR"
+    "file": "heartfamily_kidsonparade.webp",
+    "description": "The Heart Family visits Disneyland, Kids on Parade: Pluto Flugzeug und Baby Mädchen",
+    "price": "50 EUR",
+    "full": true
+  },
+  {
+    "file": "IMG_20261209_144609.jpg",
+    "description": "Barbie Color Reveal, Winter-Edition, 25 Überraschungen, versiegelt",
+    "price": "10 EUR"
+  },
+  {
+    "file": "allan_repro_silkstone.webp",
+    "description": "Allan Reproduktion, Silkstone",
+    "price": "88 EUR"
   }
 ]
