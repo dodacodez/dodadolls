@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; }
 .AC-section h2 { text-align: center; margin: 0 0 16px; font-size: 1.5rem; }
 .AC-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 @media (min-width: 700px) { .AC-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; } }
-.AC-card { margin: 0; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; }
+.AC-card { margin: 0; background: #fff; border-radius: 6px; overflow: hidden; }
 .AC-img { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
@@ -41,14 +41,24 @@ html { scroll-behavior: smooth; }
 .AC-extra { text-align: center; margin: 40px 0 0; font-family: "Baloo Tamma 2", cursive; font-size: 1.2rem; font-weight: bold; }
 .AC-stand { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
 .AC-stand .AC-img { width: 260px; aspect-ratio: 1; border-radius: 6px; }
-.AC-foot { text-align: center; margin-top: 32px; font-family: "Baloo Tamma 2", cursive; opacity: .85; }
-.AC-foot a { color: #fff; }
+.AC-foot { text-align: center; margin-top: 32px; font-family: "Baloo Tamma 2", cursive; color: #222; }
+.AC-foot a { color: #300bb5; font-weight: bold; }
+.AC-social { position: fixed; bottom: 1em; right: 1em; z-index: 1; padding: 5px; border-radius: 12px; color: #fff;
+  background-color: #8bae00; background-image: linear-gradient(to right top, #04d4f6, #49c87b); box-shadow: 0 2px 12px 4px rgba(0,0,0,.1); }
+.AC-social svg { display: block; width: 28px; height: 28px; }
 dialog { border: 0; padding: 0; background: none; max-width: 95vw; max-height: 95vh; }
 dialog::backdrop { background: rgba(0,0,0,.8); }
 dialog img { max-width: 95vw; max-height: 90vh; display: block; }
 </style>
 </head>
 <body>
+<a class="AC-social" href="https://instagram.com/dodadolls" target="_blank" rel="noopener" aria-label="dodadolls auf Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Instagram</title>
+  <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/>
+</svg>
+</a>
 <main class="AC">
 <a class="AC-ig" href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">Kaufanfragen: @dodadollstore</a>
 <header class="AC-head">
