@@ -5,3 +5,5 @@ node_modules
 ac-photos/*
 !ac-photos/dolls.json
 ac-inventory.csv
+ac_inventory*.xlsx
+ac-print.*

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DodaDolls | Aufsteller Schmuck</title>
+<style>
+/* Tent card, 10 x 20 cm flat, fold in the middle -> 10 x 10 cm standing, readable from both sides
+   (top half printed upside down). 2 per A4 page. No black ink (white + red).
+   Print: A4 portrait, scale 100% / actual size, margins "none", background graphics ON */
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: apercu-pro, -apple-system, system-ui, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding-top: 40mm; display: flex; justify-content: center; gap: 6mm; }
+.tent { width: 100mm; height: 200mm; outline: 0.3mm solid #c8102e; display: flex; flex-direction: column; }
+.face { height: 100mm; background: #fff; color: #c8102e; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 6mm 7mm; }
+.face:first-child { transform: rotate(180deg); border-top: 0.3mm dashed #c8102e; }
+.title { font-size: 8.5mm; font-weight: 800; line-height: 1; margin-bottom: 5mm; }
+.row { width: 100%; display: flex; justify-content: space-between; gap: 3mm; font-size: 5mm; font-weight: 700;
+  padding: 1.6mm 0; border-top: 0.3mm solid rgba(200,16,46,.35); }
+.row b { font-weight: 800; white-space: nowrap; }
+@media screen { body { background: #eee; } .page { margin: 10px auto; background: #fff; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tent">
+    <div class="face"><div class="title">Schmuck-Unikate</div>
+      <div class="row">Anhänger<b>6 €</b></div><div class="row">Ketten<b>ab 12 €</b></div>
+      <div class="row">Haarspangen<b>ab 3 €</b></div><div class="row">Schlüsselanhänger<b>ab 5 €</b></div></div>
+    <div class="face"><div class="title">Schmuck-Unikate</div>
+      <div class="row">Anhänger<b>6 €</b></div><div class="row">Ketten<b>ab 12 €</b></div>
+      <div class="row">Haarspangen<b>ab 3 €</b></div><div class="row">Schlüsselanhänger<b>ab 5 €</b></div></div>
+  </div>
+  <div class="tent">
+    <div class="face"><div class="title">Schmuck-Unikate</div>
+      <div class="row">Anhänger<b>6 €</b></div><div class="row">Ketten<b>ab 12 €</b></div>
+      <div class="row">Haarspangen<b>ab 3 €</b></div><div class="row">Schlüsselanhänger<b>ab 5 €</b></div></div>
+    <div class="face"><div class="title">Schmuck-Unikate</div>
+      <div class="row">Anhänger<b>6 €</b></div><div class="row">Ketten<b>ab 12 €</b></div>
+      <div class="row">Haarspangen<b>ab 3 €</b></div><div class="row">Schlüsselanhänger<b>ab 5 €</b></div></div>
+  </div>
+</div>
+</body>
+</html>
