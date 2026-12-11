@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DodaDolls | QR-Codes Boxen (blau)</title>
+<style>
+/* 4 QR cards, 50 x 58 mm each (same size as on the box labels), 1 A4 page.
+   Print: A4 portrait, scale 100% / actual size */
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: apercu-pro, -apple-system, system-ui, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+.page { width: 210mm; height: 297mm; padding-top: 30mm; display: grid; grid-template-columns: repeat(2, 50mm);
+  justify-content: center; align-content: start; gap: 15mm; }
+.qr { width: 50mm; padding: 3mm; text-align: center; color: #300bb5; outline: 0.2mm solid #bbb; }
+.qr img { width: 44mm; height: 44mm; display: block; }
+.qr p { margin: 1.5mm 0 0; font-size: 3.4mm; font-weight: 700; line-height: 1.25; }
+@media screen { body { background: #eee; } .page { margin: 10px auto; background: #fff; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="qr"><img src="ac-qr-blue.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  <div class="qr"><img src="ac-qr-blue.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  <div class="qr"><img src="ac-qr-blue.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  <div class="qr"><img src="ac-qr-blue.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+</div>
+</body>
+</html>

@@ -23,6 +23,8 @@ const root = join(import.meta.dirname, "..");
 const photosDir = join(root, "ac-photos");
 // photos in here go into the "OVP" section
 const boxedDir = join(photosDir, "boxed");
+// photos in here are shown under the "Am Stand außerdem" line, not as dolls
+const standDir = join(photosDir, "stand");
 const outDir = join(root, "src/ac");
 const imgDir = join(outDir, "img");
 // same sharp settings as endopedia's optimize-images.js (webp q90, fit inside, no enlargement)
@@ -31,11 +33,11 @@ const sizes = { thumb: 600, full: 1600 };
 const imageExt = /\.(jpe?g|png|webp)$/i;
 async function imageFiles({ dir }: { dir: string }) {
   // NFC: macOS can return decomposed umlauts, which would not match dolls.json
-  const files = (await readdir(dir).catch(() => [] as string[]))
-    .filter((f) => !f.startsWith("."))
-    .map((f) => f.normalize("NFC"));
+  const files = (await readdir(dir, { withFileTypes: true }).catch(() => []))
+    .filter((e) => e.isFile() && !e.name.startsWith("."))
+    .map((e) => e.name.normalize("NFC"));
   for (const f of files) {
-    if (f !== "dolls.json" && f !== "boxed" && !imageExt.test(f)) {
+    if (f !== "dolls.json" && !imageExt.test(f)) {
       console.warn(`WARN: ${f} skipped (only jpg/png/webp supported, export HEIC as jpg)`);
     }
   }
@@ -43,6 +45,7 @@ async function imageFiles({ dir }: { dir: string }) {
 }
 const loosePhotos = await imageFiles({ dir: photosDir });
 const boxedPhotos = await imageFiles({ dir: boxedDir });
+const standPhotos = await imageFiles({ dir: standDir });
 const inBoth = loosePhotos.find((f) => boxedPhotos.includes(f));
 if (inBoth) throw new Error(`"${inBoth}" is in ac-photos and in ac-photos/boxed, keep only one`);
 const photos = [...loosePhotos, ...boxedPhotos];
@@ -74,17 +77,28 @@ for (const d of dolls) {
 
 await mkdir(imgDir, { recursive: true });
 const expected = new Set<string>();
-for (const doll of dolls) {
+const standSources = standPhotos.map((f) => ({
+  path: join(standDir, f),
+  slug: `stand-${parse(f).name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-")}`,
+}));
+const sources = [
+  ...dolls.map((d) => ({
+    path: join(boxedPhotos.includes(d.file) ? boxedDir : photosDir, d.file),
+    slug: slugs.get(d.file),
+  })),
+  ...standSources,
+];
+for (const src of sources) {
   for (const [label, px] of Object.entries(sizes)) {
-    const name = `${slugs.get(doll.file)}-${label}.webp`;
+    const name = `${src.slug}-${label}.webp`;
     expected.add(name);
-    await sharp(join(boxedPhotos.includes(doll.file) ? boxedDir : photosDir, doll.file))
+    await sharp(src.path)
       .autoOrient()
       .resize(px, px, { fit: "inside", withoutEnlargement: true })
       .webp({ quality: 90 })
       .toFile(join(imgDir, name));
   }
-  console.log(`  ${doll.file}`);
+  console.log(`  ${src.path.slice(photosDir.length + 1)}`);
 }
 // remove generated images of photos that were deleted
 for (const f of await readdir(imgDir)) {
@@ -160,6 +174,9 @@ html { scroll-behavior: smooth; }
 .AC-card figcaption p { margin: 2px 0 0; font-size: .95rem; }
 .AC-price { display: block; font-family: apercu-pro, -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 1.15rem;
   margin-top: 4px; }
+.AC-extra { text-align: center; margin: 40px 0 0; font-family: "Baloo Tamma 2", cursive; font-size: 1.2rem; font-weight: bold; }
+.AC-stand { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+.AC-stand .AC-img { width: 260px; aspect-ratio: 1; border-radius: 6px; }
 .AC-foot { text-align: center; margin-top: 32px; font-family: "Baloo Tamma 2", cursive; opacity: .85; }
 .AC-foot a { color: #fff; }
 dialog { border: 0; padding: 0; background: none; max-width: 95vw; max-height: 95vh; }
@@ -196,6 +213,17 @@ ${
 ${cards({ boxed: true })}
 </div>
 </section>`
+    : ""
+}
+<p class="AC-extra">Am Stand außerdem: Schmuck-Unikate, Kleidung &amp; Sticker</p>
+${
+  standSources.length
+    ? `<div class="AC-stand">${standSources
+        .map(
+          (s) =>
+            `<button class="AC-img" data-full="img/${s.slug}-full.webp"><img src="img/${s.slug}-thumb.webp" alt="Schmuck, Kleidung &amp; Sticker am Stand" loading="lazy"></button>`,
+        )
+        .join("")}</div>`
     : ""
 }
 <footer class="AC-foot">Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>

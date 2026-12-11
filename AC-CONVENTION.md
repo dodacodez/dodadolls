@@ -18,6 +18,8 @@ Standalone page (no site menu), German, hidden from Google (`noindex`), reached 
 |---|---|---|
 | `ac-photos/` | your original photos of loose dolls (jpg, png, webp) | no (gitignored) |
 | `ac-photos/boxed/` | your original photos of boxed dolls | no (gitignored) |
+| `ac-photos/stand/` | photos of jewelry/clothes/stickers, shown under "Am Stand außerdem" (no price, not counted as dolls) | no (gitignored) |
+| `ac-photos/originals/` | uncropped originals, never used or published | no (gitignored) |
 | `ac-photos/dolls.json` | order, descriptions, prices | no (only in git) |
 | `scripts/build-ac.ts` | the build script | no |
 | `scripts/arrange-ac.ts` | arrange mode (local only) | no |

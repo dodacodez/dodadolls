@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DodaDolls | Preisschilder Boxen</title>
+<style>
+/* 4 labels, 10 x 15 cm each (top 1.5 cm = fold tab over the box rim), 2 per A4 page.
+   Print: A4 portrait, scale 100% / actual size, margins "none", background graphics ON */
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: apercu-pro, -apple-system, system-ui, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding-top: 20mm; display: flex; justify-content: center; gap: 6mm; break-after: page; }
+.page:last-child { break-after: auto; }
+.label { width: 100mm; height: 150mm; outline: 0.2mm solid #ccc; display: flex; flex-direction: column; }
+.tab { height: 15mm; border-bottom: 0.3mm dashed #999; display: flex; align-items: center; justify-content: center;
+  font-size: 3mm; color: #aaa; }
+.face { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; color: #333; }
+.price { font-size: 21mm; font-weight: 800; line-height: 1; letter-spacing: -0.5mm; white-space: nowrap; text-align: center; }
+.price small { font-size: 13mm; }
+.price .ab { display: block; font-size: 11mm; letter-spacing: 0; margin-bottom: 1mm; }
+.qr { width: 50mm; background: #fff; border-radius: 3mm; padding: 3mm; text-align: center; color: #333; }
+.qr img { width: 44mm; height: 44mm; display: block; }
+.qr p { margin: 1.5mm 0 0; font-size: 3.4mm; font-weight: 700; line-height: 1.25; }
+.c1 { background: #3effd8; }
+.c2 { background: #04d4f6; }
+.c3 { background: #8bae00; }
+.c4 { background: #300bb5; color: #fff; }
+@media screen { body { background: #eee; } .page { margin: 10px auto; background: #fff; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="label"><div class="tab">falten</div><div class="face c1">
+    <div class="price">10–20 <small>€</small></div>
+    <div class="qr"><img src="ac-qr.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  </div></div>
+  <div class="label"><div class="tab">falten</div><div class="face c2">
+    <div class="price">22–35 <small>€</small></div>
+    <div class="qr"><img src="ac-qr.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  </div></div>
+</div>
+<div class="page">
+  <div class="label"><div class="tab">falten</div><div class="face c3">
+    <div class="price">40–52 <small>€</small></div>
+    <div class="qr"><img src="ac-qr.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  </div></div>
+  <div class="label"><div class="tab">falten</div><div class="face c4">
+    <div class="price"><span class="ab">ab</span>55 <small>€</small></div>
+    <div class="qr"><img src="ac-qr.png" alt="QR-Code"><p>Alle Puppen online<br>dodadolls.com/ac</p></div>
+  </div></div>
+</div>
+</body>
+</html>
