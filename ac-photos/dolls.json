@@ -17,7 +17,8 @@
   {
     "file": "angel_ooak.jpg",
     "description": "OOAK Barbie Engel",
-    "price": "27 EUR"
+    "price": "27 EUR",
+    "reserved": true
   },
   {
     "file": "kissing_steffie.jpg",

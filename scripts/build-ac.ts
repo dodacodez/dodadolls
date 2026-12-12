@@ -15,6 +15,8 @@ type Doll = {
   rare?: boolean;
   // greys the doll out and shows "Verkauft" instead of the price
   sold?: boolean;
+  // shows "Reserviert" instead of the price (photo stays in color)
+  reserved?: boolean;
   // zooms into the middle of the grid photo, e.g. 1.3 (tap-to-enlarge still shows the whole photo)
   zoom?: number;
   // private note, never shown on the page
@@ -116,7 +118,7 @@ function cards({ boxed }: { boxed: boolean }) {
     .filter((d) => boxedPhotos.includes(d.file) === boxed)
     .map((d) => {
       const base = `img/${slugs.get(d.file)}`;
-      const price = d.sold ? "Verkauft" : d.price;
+      const price = d.sold ? "Verkauft" : d.reserved ? "Reserviert" : d.price;
       const caption =
         d.description || price
           ? `<figcaption>${d.description ? `<p>${esc(d.description)}</p>` : ""}${
