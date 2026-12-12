@@ -7,3 +7,5 @@ ac-photos/*
 ac-inventory.csv
 ac_inventory*.xlsx
 ac-print.*
+# convention printables (labels, QR sheets) - local only
+ac-qr/
