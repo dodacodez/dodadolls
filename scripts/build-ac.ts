@@ -13,6 +13,8 @@ type Doll = {
   full?: boolean;
   // shows a "RAR!" tag on the photo
   rare?: boolean;
+  // greys the doll out and shows "Verkauft" instead of the price
+  sold?: boolean;
   // zooms into the middle of the grid photo, e.g. 1.3 (tap-to-enlarge still shows the whole photo)
   zoom?: number;
   // private note, never shown on the page
@@ -114,17 +116,18 @@ function cards({ boxed }: { boxed: boolean }) {
     .filter((d) => boxedPhotos.includes(d.file) === boxed)
     .map((d) => {
       const base = `img/${slugs.get(d.file)}`;
+      const price = d.sold ? "Verkauft" : d.price;
       const caption =
-        d.description || d.price
+        d.description || price
           ? `<figcaption>${d.description ? `<p>${esc(d.description)}</p>` : ""}${
-              d.price ? `<span class="AC-price">${esc(d.price)}</span>` : ""
+              price ? `<span class="AC-price">${esc(price)}</span>` : ""
             }</figcaption>`
           : "";
-      return `<figure class="AC-card${d.full ? " AC-card--full" : ""}" data-file="${esc(d.file)}">
+      return `<figure class="AC-card${d.full ? " AC-card--full" : ""}${d.sold ? " AC-card--sold" : ""}" data-file="${esc(d.file)}">
   <button class="AC-img" data-full="${base}-full.webp"><img src="${base}-thumb.webp" alt="${esc(d.description ?? "Puppe")}" loading="lazy"${
     d.zoom ? ` style="transform: scale(${Number(d.zoom)})"` : ""
   }>${
-    d.rare ? `<span class="AC-rare">rar!</span>` : ""
+    d.rare && !d.sold ? `<span class="AC-rare">rar!</span>` : ""
   }</button>
   ${caption}
 </figure>`;
@@ -168,6 +171,8 @@ html { scroll-behavior: smooth; }
 .AC-img { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
+.AC-card--sold .AC-img img { filter: grayscale(1); opacity: .5; }
+.AC-card--sold figcaption { color: rgba(0,0,0,.4); }
 .AC-rare { position: absolute; bottom: 10px; right: 10px; background: #300bb5; color: #fff; font-size: .95rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }

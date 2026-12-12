@@ -32,6 +32,8 @@ html { scroll-behavior: smooth; }
 .AC-img { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 3/4; }
 .AC-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .AC-card--full .AC-img img { object-fit: contain; }
+.AC-card--sold .AC-img img { filter: grayscale(1); opacity: .5; }
+.AC-card--sold figcaption { color: rgba(0,0,0,.4); }
 .AC-rare { position: absolute; bottom: 10px; right: 10px; background: #300bb5; color: #fff; font-size: .95rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border-radius: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .AC-card figcaption { background: #fff; color: rgba(0,0,0,.8); padding: 8px 10px 10px; font-family: "Baloo Tamma 2", cursive; line-height: 1.25; }
@@ -96,13 +98,13 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/australian-full.webp"><img src="img/australian-thumb.webp" alt="Dolls of the World Australia, Passport-Serie 2011" loading="lazy"></button>
   <figcaption><p>Dolls of the World Australia, Passport-Serie 2011</p><span class="AC-price">55 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="barbie_80s_beach.jpg">
+<figure class="AC-card AC-card--sold" data-file="barbie_80s_beach.jpg">
   <button class="AC-img" data-full="img/barbie_80s_beach-full.webp"><img src="img/barbie_80s_beach-thumb.webp" alt="Strand-Barbie, 80er Jahre" loading="lazy"></button>
-  <figcaption><p>Strand-Barbie, 80er Jahre</p><span class="AC-price">20 EUR</span></figcaption>
+  <figcaption><p>Strand-Barbie, 80er Jahre</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="cityshine_redhead.jpg">
+<figure class="AC-card AC-card--sold" data-file="cityshine_redhead.jpg">
   <button class="AC-img" data-full="img/cityshine_redhead-full.webp"><img src="img/cityshine_redhead-thumb.webp" alt="Barbie City Shine, rothaarig" loading="lazy"></button>
-  <figcaption><p>Barbie City Shine, rothaarig</p><span class="AC-price">70 EUR</span></figcaption>
+  <figcaption><p>Barbie City Shine, rothaarig</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="clone_AA_80s.jpg">
   <button class="AC-img" data-full="img/clone_aa_80s-full.webp"><img src="img/clone_aa_80s-thumb.webp" alt="Vintage Steffi AA, 80er Jahre" loading="lazy"><span class="AC-rare">rar!</span></button>
@@ -112,9 +114,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/music_festival_boho-full.webp"><img src="img/music_festival_boho-thumb.webp" alt="Barbie Music Festival, Boho-Look" loading="lazy"><span class="AC-rare">rar!</span></button>
   <figcaption><p>Barbie Music Festival, Boho-Look</p><span class="AC-price">110 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="dempsey_ken.jpg">
+<figure class="AC-card AC-card--sold" data-file="dempsey_ken.jpg">
   <button class="AC-img" data-full="img/dempsey_ken-full.webp"><img src="img/dempsey_ken-thumb.webp" alt="Enchanted Robert, 2007 (Patrick Dempsey Gesicht)" loading="lazy"></button>
-  <figcaption><p>Enchanted Robert, 2007 (Patrick Dempsey Gesicht)</p><span class="AC-price">20 EUR</span></figcaption>
+  <figcaption><p>Enchanted Robert, 2007 (Patrick Dempsey Gesicht)</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="cityshine_copper_AA_orig.jpg">
   <button class="AC-img" data-full="img/cityshine_copper_aa_orig-full.webp"><img src="img/cityshine_copper_aa_orig-thumb.webp" alt="Barbie City Shine AA, Kupfer, original" loading="lazy"></button>
@@ -168,9 +170,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/holidayaa-full.webp"><img src="img/holidayaa-thumb.webp" alt="Holiday Barbie AA, 2024" loading="lazy"></button>
   <figcaption><p>Holiday Barbie AA, 2024</p><span class="AC-price">30 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="dotw_chile.webp">
+<figure class="AC-card AC-card--sold" data-file="dotw_chile.webp">
   <button class="AC-img" data-full="img/dotw_chile-full.webp"><img src="img/dotw_chile-thumb.webp" alt="Dolls of the World Chile" loading="lazy"></button>
-  <figcaption><p>Dolls of the World Chile</p><span class="AC-price">24 EUR</span></figcaption>
+  <figcaption><p>Dolls of the World Chile</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="sf_mackie.jpg">
   <button class="AC-img" data-full="img/sf_mackie-full.webp"><img src="img/sf_mackie-thumb.webp" alt="Barbie Summer in San Francisco, Mackie-Gesicht" loading="lazy"><span class="AC-rare">rar!</span></button>
@@ -188,9 +190,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/ritamoreno_nude-full.webp"><img src="img/ritamoreno_nude-thumb.webp" alt="Rita Moreno, Inspiring Women, ohne Kleidung" loading="lazy"></button>
   <figcaption><p>Rita Moreno, Inspiring Women, ohne Kleidung</p><span class="AC-price">45 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="mbili_looks_mtm.webp">
+<figure class="AC-card AC-card--sold" data-file="mbili_looks_mtm.webp">
   <button class="AC-img" data-full="img/mbili_looks_mtm-full.webp"><img src="img/mbili_looks_mtm-thumb.webp" alt="Mbili-Gesicht, Barbie Looks, Made to Move Körper" loading="lazy"></button>
-  <figcaption><p>Mbili-Gesicht, Barbie Looks, Made to Move Körper</p><span class="AC-price">22 EUR</span></figcaption>
+  <figcaption><p>Mbili-Gesicht, Barbie Looks, Made to Move Körper</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="mermaid_tennis.webp">
   <button class="AC-img" data-full="img/mermaid_tennis-full.webp"><img src="img/mermaid_tennis-thumb.webp" alt="Naomi Osaka Kopf auf Meerjungfrau-Körper" loading="lazy"></button>
@@ -200,9 +202,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/williams_playline_hybrid-full.webp"><img src="img/williams_playline_hybrid-thumb.webp" alt="Hybrid: Venus Williams Kopf auf Playline-Körper" loading="lazy"></button>
   <figcaption><p>Hybrid: Venus Williams Kopf auf Playline-Körper</p><span class="AC-price">12 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="yellow_colorhybrid.jpg">
+<figure class="AC-card AC-card--sold" data-file="yellow_colorhybrid.jpg">
   <button class="AC-img" data-full="img/yellow_colorhybrid-full.webp"><img src="img/yellow_colorhybrid-thumb.webp" alt="Hybrid gelbe Haare" loading="lazy"></button>
-  <figcaption><p>Hybrid gelbe Haare</p><span class="AC-price">15 EUR</span></figcaption>
+  <figcaption><p>Hybrid gelbe Haare</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card AC-card--full" data-file="beachken_80s.webp">
   <button class="AC-img" data-full="img/beachken_80s-full.webp"><img src="img/beachken_80s-thumb.webp" alt="Beach Ken, 80er Jahre (Kopf lose)" loading="lazy"></button>
@@ -212,9 +214,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/rainbowhigh_gold-full.webp"><img src="img/rainbowhigh_gold-thumb.webp" alt="Rainbow High Meline" loading="lazy"></button>
   <figcaption><p>Rainbow High Meline</p><span class="AC-price">12 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="youcreate_heads.jpg">
-  <button class="AC-img" data-full="img/youcreate_heads-full.webp"><img src="img/youcreate_heads-thumb.webp" alt="Barbie You Create, 2 Köpfe" loading="lazy"></button>
-  <figcaption><p>Barbie You Create, 2 Köpfe</p><span class="AC-price">12 EUR pro Stk.</span></figcaption>
+<figure class="AC-card AC-card--sold" data-file="youcreate_heads.jpg">
+  <button class="AC-img" data-full="img/youcreate_heads-full.webp"><img src="img/youcreate_heads-thumb.webp" alt="Barbie You Create, 2 Köpfe (Lara verkauft)" loading="lazy"></button>
+  <figcaption><p>Barbie You Create, 2 Köpfe (Lara verkauft)</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 </div>
 </section>
@@ -229,21 +231,21 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/img_20261209_143925-full.webp"><img src="img/img_20261209_143925-thumb.webp" alt="Fashion Play / Modespass Barbie, 80er, Beine verfärbt" loading="lazy"></button>
   <figcaption><p>Fashion Play / Modespass Barbie, 80er, Beine verfärbt</p><span class="AC-price">50 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="IMG_20261209_144117.jpg">
-  <button class="AC-img" data-full="img/img_20261209_144117-full.webp"><img src="img/img_20261209_144117-thumb.webp" alt="Party Pretty Barbie, Target Exclusive, 80er" loading="lazy"><span class="AC-rare">rar!</span></button>
-  <figcaption><p>Party Pretty Barbie, Target Exclusive, 80er</p><span class="AC-price">60 EUR</span></figcaption>
+<figure class="AC-card AC-card--sold" data-file="IMG_20261209_144117.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144117-full.webp"><img src="img/img_20261209_144117-thumb.webp" alt="Party Pretty Barbie, Target Exclusive, 80er" loading="lazy"></button>
+  <figcaption><p>Party Pretty Barbie, Target Exclusive, 80er</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="aa_silkstone_besttoatea.jpg">
   <button class="AC-img" data-full="img/aa_silkstone_besttoatea-full.webp"><img src="img/aa_silkstone_besttoatea-thumb.webp" alt="Barbie Silkstone Best to a Tea, AA" loading="lazy"></button>
   <figcaption><p>Barbie Silkstone Best to a Tea, AA</p><span class="AC-price">130 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="IMG_20261209_144128.jpg">
-  <button class="AC-img" data-full="img/img_20261209_144128-full.webp"><img src="img/img_20261209_144128-thumb.webp" alt="Kayla Fashion Photo (Freundin von Barbie) mit Kamera" loading="lazy"><span class="AC-rare">rar!</span></button>
-  <figcaption><p>Kayla Fashion Photo (Freundin von Barbie) mit Kamera</p><span class="AC-price">75 EUR</span></figcaption>
+<figure class="AC-card AC-card--sold" data-file="IMG_20261209_144128.jpg">
+  <button class="AC-img" data-full="img/img_20261209_144128-full.webp"><img src="img/img_20261209_144128-thumb.webp" alt="Kayla Fashion Photo (Freundin von Barbie) mit Kamera" loading="lazy"></button>
+  <figcaption><p>Kayla Fashion Photo (Freundin von Barbie) mit Kamera</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="IMG_20261209_144625.jpg">
+<figure class="AC-card AC-card--sold" data-file="IMG_20261209_144625.jpg">
   <button class="AC-img" data-full="img/img_20261209_144625-full.webp"><img src="img/img_20261209_144625-thumb.webp" alt="3 Looks / Modenzauber Barbie, 90er" loading="lazy"></button>
-  <figcaption><p>3 Looks / Modenzauber Barbie, 90er</p><span class="AC-price">75 EUR</span></figcaption>
+  <figcaption><p>3 Looks / Modenzauber Barbie, 90er</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="IMG_20261209_144552.jpg">
   <button class="AC-img" data-full="img/img_20261209_144552-full.webp"><img src="img/img_20261209_144552-thumb.webp" alt="School Spirit Barbie, Special Limited Edition, 90er" loading="lazy"></button>
@@ -257,9 +259,9 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
   <button class="AC-img" data-full="img/img_20261209_144617-full.webp"><img src="img/img_20261209_144617-thumb.webp" alt="Barbie Meerjungfrau, brünett, Tori-Gesicht" loading="lazy"></button>
   <figcaption><p>Barbie Meerjungfrau, brünett, Tori-Gesicht</p><span class="AC-price">17 EUR</span></figcaption>
 </figure>
-<figure class="AC-card" data-file="IMG_20261209_145320.jpg">
+<figure class="AC-card AC-card--sold" data-file="IMG_20261209_145320.jpg">
   <button class="AC-img" data-full="img/img_20261209_145320-full.webp"><img src="img/img_20261209_145320-thumb.webp" alt="Barbie Signature Gloria Estefan" loading="lazy"></button>
-  <figcaption><p>Barbie Signature Gloria Estefan</p><span class="AC-price">75 EUR</span></figcaption>
+  <figcaption><p>Barbie Signature Gloria Estefan</p><span class="AC-price">Verkauft</span></figcaption>
 </figure>
 <figure class="AC-card" data-file="IMG_20261209_145358.jpg">
   <button class="AC-img" data-full="img/img_20261209_145358-full.webp"><img src="img/img_20261209_145358-thumb.webp" alt="Easter Style Barbie, Special Edition, 1997" loading="lazy"></button>

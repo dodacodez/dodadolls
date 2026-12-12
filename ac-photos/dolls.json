@@ -32,12 +32,14 @@
   {
     "file": "barbie_80s_beach.jpg",
     "description": "Strand-Barbie, 80er Jahre",
-    "price": "20 EUR"
+    "price": "20 EUR",
+    "sold": true
   },
   {
     "file": "cityshine_redhead.jpg",
     "description": "Barbie City Shine, rothaarig",
-    "price": "70 EUR"
+    "price": "70 EUR",
+    "sold": true
   },
   {
     "file": "clone_AA_80s.jpg",
@@ -54,7 +56,8 @@
   {
     "file": "dempsey_ken.jpg",
     "description": "Enchanted Robert, 2007 (Patrick Dempsey Gesicht)",
-    "price": "20 EUR"
+    "price": "20 EUR",
+    "sold": true
   },
   {
     "file": "cityshine_copper_AA_orig.jpg",
@@ -125,7 +128,8 @@
   {
     "file": "dotw_chile.webp",
     "description": "Dolls of the World Chile",
-    "price": "24 EUR"
+    "price": "24 EUR",
+    "sold": true
   },
   {
     "file": "sf_mackie.jpg",
@@ -153,7 +157,8 @@
   {
     "file": "mbili_looks_mtm.webp",
     "description": "Mbili-Gesicht, Barbie Looks, Made to Move Körper",
-    "price": "22 EUR"
+    "price": "22 EUR",
+    "sold": true
   },
   {
     "file": "mermaid_tennis.webp",
@@ -168,7 +173,8 @@
   {
     "file": "yellow_colorhybrid.jpg",
     "description": "Hybrid gelbe Haare",
-    "price": "15 EUR"
+    "price": "15 EUR",
+    "sold": true
   },
   {
     "file": "beachken_80s.webp",
@@ -183,8 +189,9 @@
   },
   {
     "file": "youcreate_heads.jpg",
-    "description": "Barbie You Create, 2 Köpfe",
-    "price": "12 EUR pro Stk."
+    "description": "Barbie You Create, 2 Köpfe (Lara verkauft)",
+    "price": "12 EUR pro Stk.",
+    "sold": true
   },
   {
     "file": "IMG_20261209_143509.jpg",
@@ -200,7 +207,8 @@
     "file": "IMG_20261209_144117.jpg",
     "description": "Party Pretty Barbie, Target Exclusive, 80er",
     "price": "60 EUR",
-    "rare": true
+    "rare": true,
+    "sold": true
   },
   {
     "file": "aa_silkstone_besttoatea.jpg",
@@ -211,12 +219,14 @@
     "file": "IMG_20261209_144128.jpg",
     "description": "Kayla Fashion Photo (Freundin von Barbie) mit Kamera",
     "price": "75 EUR",
-    "rare": true
+    "rare": true,
+    "sold": true
   },
   {
     "file": "IMG_20261209_144625.jpg",
     "description": "3 Looks / Modenzauber Barbie, 90er",
-    "price": "75 EUR"
+    "price": "75 EUR",
+    "sold": true
   },
   {
     "file": "IMG_20261209_144552.jpg",
@@ -236,7 +246,8 @@
   {
     "file": "IMG_20261209_145320.jpg",
     "description": "Barbie Signature Gloria Estefan",
-    "price": "75 EUR"
+    "price": "75 EUR",
+    "sold": true
   },
   {
     "file": "IMG_20261209_145358.jpg",
