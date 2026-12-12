@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schild Podest</title>
+<style>
+/* A4 landscape sign for the front of the podest. No name/branding (convention rule).
+   No black ink, no full-page fill: white + Barbie pink.
+   Print: A4 landscape, scale 100% / actual size, margins "none", background graphics ON */
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: apercu-pro, -apple-system, system-ui, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 12mm; }
+.sign { height: 100%; border: 3mm solid #e0218a; border-radius: 10mm; color: #e0218a; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; position: relative; }
+.title { font-size: 40mm; font-weight: 800; line-height: .95; letter-spacing: -1mm; }
+.sub { font-size: 11mm; font-weight: 700; margin-top: 8mm; letter-spacing: .5mm; }
+.star { position: absolute; font-size: 16mm; line-height: 1; }
+@media screen { body { background: #eee; } .page { margin: 10px auto; background: #fff; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sign">
+    <span class="star" style="top:9mm;left:14mm">✦</span>
+    <span class="star" style="top:22mm;left:32mm;font-size:9mm">✦</span>
+    <span class="star" style="bottom:9mm;right:14mm">✦</span>
+    <span class="star" style="bottom:22mm;right:32mm;font-size:9mm">✦</span>
+    <div class="title">Vintage<br>&amp; OVP</div>
+    <div class="sub">80er · 90er · Raritäten</div>
+  </div>
+</div>
+</body>
+</html>
