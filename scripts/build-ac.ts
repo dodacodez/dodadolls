@@ -29,6 +29,9 @@ const photosDir = join(root, "ac-photos");
 const boxedDir = join(photosDir, "boxed");
 // photos in here are shown under the "Am Stand außerdem" line, not as dolls
 const standDir = join(photosDir, "stand");
+// after the convention: thank-you page without prices and "Kaufanfragen".
+// Set to false to revive the sales gallery for the next convention.
+const archived = true;
 const outDir = join(root, "src/ac");
 const imgDir = join(outDir, "img");
 // same sharp settings as endopedia's optimize-images.js (webp q90, fit inside, no enlargement)
@@ -118,7 +121,7 @@ function cards({ boxed }: { boxed: boolean }) {
     .filter((d) => boxedPhotos.includes(d.file) === boxed)
     .map((d) => {
       const base = `img/${slugs.get(d.file)}`;
-      const price = d.sold ? "Verkauft" : d.reserved ? "Reserviert" : d.price;
+      const price = d.sold ? "Verkauft" : d.reserved ? "Reserviert" : archived ? undefined : d.price;
       const caption =
         d.description || price
           ? `<figcaption>${d.description ? `<p>${esc(d.description)}</p>` : ""}${
@@ -145,7 +148,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>DodaDolls | Austrian Fashion Doll Convention</title>
+<title>DodaDolls | ${archived ? "Danke für Deinen Besuch!" : "Austrian Fashion Doll Convention"}</title>
 <link rel="icon" type="image/jpeg" href="/images/favicon.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +163,8 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -we
 .AC-head { text-align: center; margin-bottom: 24px; padding-top: 28px; }
 .AC-head h1 { margin: 0 0 4px; font-size: 2rem; }
 .AC-head p { margin: 0; font-family: "Baloo Tamma 2", cursive; font-size: 1.1rem; }
+.AC-head--thanks h1 { font-size: 2.8rem; line-height: 1.1; }
+.AC-head--thanks .AC-en { font-size: 1.4rem; margin-bottom: 12px; }
 html { scroll-behavior: smooth; }
 .AC-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .AC-nav a { color: rgba(0,0,0,.8); background: #3effd8; text-decoration: none; font-weight: 800; padding: 8px 16px; border-radius: 16px;
@@ -197,11 +202,19 @@ dialog img { max-width: 95vw; max-height: 90vh; display: block; }
 <body>
 <a class="AC-social" href="https://instagram.com/dodadolls" target="_blank" rel="noopener" aria-label="dodadolls auf Instagram">${await readFile(join(root, "src/images/instagram.svg"), "utf8")}</a>
 <main class="AC">
-<a class="AC-ig" href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">Kaufanfragen: @dodadollstore</a>
+${
+  archived
+    ? `<header class="AC-head AC-head--thanks">
+  <h1>Danke für Deinen Besuch!</h1>
+  <p class="AC-en">(Thank You)</p>
+  <p>Das waren meine Puppen auf der Austrian Fashion Doll Convention 2026.</p>
+</header>`
+    : `<a class="AC-ig" href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">Kaufanfragen: @dodadollstore</a>
 <header class="AC-head">
   <h1>Austrian Fashion Doll Convention</h1>
   <p>Diese Puppen habe ich bei der Convention mit - komm vorbei und sag Hallo!</p>
-</header>
+</header>`
+}
 ${
   boxedCount
     ? `<nav class="AC-nav">
@@ -226,7 +239,7 @@ ${cards({ boxed: true })}
 </section>`
     : ""
 }
-<p class="AC-extra">Am Stand außerdem: Schmuck-Unikate, Kleidung &amp; Sticker</p>
+<p class="AC-extra">Am Stand ${archived ? "gab es außerdem" : "außerdem"}: Schmuck-Unikate, Kleidung &amp; Sticker</p>
 ${
   standSources.length
     ? `<div class="AC-stand">${standSources
@@ -237,7 +250,11 @@ ${
         .join("")}</div>`
     : ""
 }
-<footer class="AC-foot">Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a></footer>
+<footer class="AC-foot">${
+  archived
+    ? `Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a> · <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a>`
+    : `Kaufanfragen: <a href="https://instagram.com/dodadollstore" target="_blank" rel="noopener">@dodadollstore</a><br>Mehr Puppen &amp; News auf Instagram: <a href="https://instagram.com/dodadolls" target="_blank" rel="noopener">@dodadolls</a>`
+}</footer>
 </main>
 <dialog id="lb"><img id="lbimg" alt=""></dialog>
 <script>
